@@ -72,8 +72,26 @@
   - [ ] Nota / Idea adicional: 
 
 ---
+### Planificacion de Directorio
+```
+Tarea3/
+├── README.md (Explicacion sobre lo que se hizo, de que trata la tarea y como es la ejecucion y compilacion)
+├── Makefile (Archivo encargado de la compilacion y limpieza)
+├── out/ (carpeta que saldra de ejecutar el makefile, llevara los binarios que ejecutaran el programa y todo lo demas)
+├── App/
+    ├── planificacion_de_desarrollo.md (este archivo)          
+    ├── estructuras.hpp    (structs y enums compartidos por ambos)
+    ├── entrada.hpp / entrada.cpp
+    ├── disco.hpp / disco.cpp
+    ├── asignacion.hpp
+    ├── contigua.cpp
+    ├── enlazada.cpp
+    ├── indexada.cpp
+    ├── simulacion.hpp / simulacion.cpp
+    └── main.cpp
+```
 
 ## Ideas y Pendientes Generales
-- [ ] 
-- [ ] 
-- [ ] 
+- [ ] Video de 12 minutos explicando caracteristicas y funcionamiento del programa
+- [ ] Pruebas de estres exhaustivas
+- [ ] Utilización del gitflow sin problemas (vamos aprendiendo)
