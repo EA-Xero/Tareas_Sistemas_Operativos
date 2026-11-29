@@ -79,7 +79,7 @@ Tarea3/
 ├── Makefile (Archivo encargado de la compilacion y limpieza)
 ├── out/ (carpeta que saldra de ejecutar el makefile, llevara los binarios que ejecutaran el programa y todo lo demas)
 ├── App/
-    ├── planificacion_de_desarrollo.md (este archivo)          
+    ├── plan_de_desarrollo.md (este archivo)          
     ├── estructuras.hpp    (structs y enums compartidos por ambos)
     ├── entrada.hpp / entrada.cpp
     ├── disco.hpp / disco.cpp
