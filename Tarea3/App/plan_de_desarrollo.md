@@ -10,7 +10,7 @@
 ## Plan de Trabajo por Fases
 
 ### Fase 0:
-- [ ] Incializaciónes de archivos raiz para programación paralela, archivos main, estructuras de datos, este readme y consideraciones
+- [x] Incializaciónes de archivos raiz para programación paralela, archivos main, estructuras de datos, este readme y consideraciones
 
 ### Fase 1: Configuración Base, Entrada de Datos y Estructura del Disco
 - [ ] **Eduardo Alarcón:** Implementar lectura y validación de parámetros de entrada (tamaño de disco en MB, tamaño de bloque en KB, mecanismo de asignación, rango de tamaño de archivos `[min, max]`).
