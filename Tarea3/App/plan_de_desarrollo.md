@@ -13,11 +13,11 @@
 - [x] Incializaciónes de archivos raiz para programación paralela, archivos main, estructuras de datos, este readme y consideraciones
 
 ### Fase 1: Configuración Base, Entrada de Datos y Estructura del Disco
-- [ ] **Eduardo Alarcón:** Implementar lectura y validación de parámetros de entrada (tamaño de disco en MB, tamaño de bloque en KB, mecanismo de asignación, rango de tamaño de archivos `[min, max]`).
+- [x] **Eduardo Alarcón:** Implementar lectura y validación de parámetros de entrada (tamaño de disco en MB, tamaño de bloque en KB, mecanismo de asignación, rango de tamaño de archivos `[min, max]`).
 
-- [ ] **Eduardo Alarcón:** Diseñar e implementar la representación lógica del disco (cálculo total de bloques, arreglo/mapa de bloques libres y ocupados, estructura de metadatos de archivos).
+- [x] **Eduardo Alarcón:** Diseñar e implementar la representación lógica del disco (cálculo total de bloques, arreglo/mapa de bloques libres y ocupados, estructura de metadatos de archivos).
 
-- [ ] **Verificación Fase 1:** Compilar sin warnings (`-Wall -Wextra`) y probar rechazo de entradas inválidas.
+- [x] **Verificación Fase 1:** Compilar sin warnings (`-Wall -Wextra`) y probar rechazo de entradas inválidas.
 
 ---
 
