@@ -2,7 +2,7 @@
 
 using namespace std;
 
-// Utiliza la definicion de la clase para crear un disco segun la configuracion suministrada
+// utiliza la definicion de la clase para crear un disco segun la configuracion suministrada
 void inicializar_disco(Disco& disco, const Configuracion& cfg) {
     disco.tam_bloque_kb = cfg.tam_bloque_kb;
     disco.total_bloques = (cfg.tam_disco_mb * 1024) / cfg.tam_bloque_kb;
@@ -11,17 +11,23 @@ void inicializar_disco(Disco& disco, const Configuracion& cfg) {
     disco.archivos.clear();
 }
 
-// Mira cuantos bloques de los totales estan ocupados
+// mira cuantos bloques de los totales estan ocupados
 int obtener_bloques_ocupados(const Disco& disco) {
     return disco.total_bloques - disco.bloques_libres;
 }
 
-// Calcula cuanto espacio que sin asignacion pero de forma descontinua
-double calcular_fragmentacion_externa(const Disco&) {
-    return 0.0;
+// fragmentacion externa (en porcentaje): espacio libre que no forma parte del mayor hueco contiguo
+double calcular_fragmentacion_externa(const Disco& disco) {
+    if (disco.bloques_libres == 0) return 0.0;
+    return 100.0 * (1.0 - static_cast<double>(mayor_hueco_contiguo(disco)) / disco.bloques_libres);
 }
 
-// busca el mayor hueco con espacio (forma contigua)
-int mayor_hueco_contiguo(const Disco&) {
-    return 0;
+// busca el mayor hueco libre contiguo (en bloques)
+int mayor_hueco_contiguo(const Disco& disco) {
+    int mejor = 0, racha = 0;
+    for (const Bloque& b : disco.bloques) {
+        racha = b.ocupado ? 0 : racha + 1;
+        if (racha > mejor) mejor = racha;
+    }
+    return mejor;
 }

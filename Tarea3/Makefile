@@ -4,7 +4,7 @@ CXXFLAGS = -Wall -Wextra -std=c++17 -lpthread -IApp
 SRC_DIR = App
 OUT_DIR = out
 
-# Compilara cualquer archivo .cpp en la carpeta App
+# Compilara cualquier archivo .cpp en la carpeta App
 SRCS = $(wildcard $(SRC_DIR)/*.cpp)
 
 # Mandara el output a la carpeta out
@@ -20,7 +20,7 @@ all: $(TARGET)
 $(TARGET): $(OBJS)
 	$(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJS)
 
-$(OUT_DIR)/%.o: $(SRC_DIR)/%.cpp | $(OUT_DIR)
+$(OUT_DIR)/%.o: $(SRC_DIR)/%.cpp $(wildcard $(SRC_DIR)/*.hpp) | $(OUT_DIR)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(OUT_DIR):
@@ -37,6 +37,7 @@ run: all
 	./$(TARGET) 10 4 contigua 8 64
 
 # Ejecucion automatica de casos borde (validos e invalidos)
+# Los deje tranquilo por ahora, puedes crear un testbench si quieres
 test: all
 	@echo "=== 1. Casos invalidos (deben mostrar error y salir con codigo != 0) ==="
 	-./$(TARGET) 0 4 contigua 8 64
@@ -49,7 +50,7 @@ test: all
 	-./$(TARGET) 10 4 contigua 8 20000
 	-./$(TARGET) abc 4 contigua 8 64
 	-./$(TARGET) 10 4 contigua
-	@echo "\n=== 2. Casos limite validos (deben inicializar el disco) ==="
-	./$(TARGET) 1 1 CONTIGUA 1 1
-	./$(TARGET) 1 1024 EnLaZaDa 1024 1024
-	./$(TARGET) 10 3 indexada 5 100
+	@echo "\n=== 2. Casos limite validos (la simulacion corre acelerada hasta llenar el disco) ==="
+	SIM_TICK_MS=0 ./$(TARGET) 1 1 CONTIGUA 1 1
+	SIM_TICK_MS=0 ./$(TARGET) 1 1024 EnLaZaDa 1024 1024
+	SIM_TICK_MS=0 ./$(TARGET) 10 3 indexada 5 100

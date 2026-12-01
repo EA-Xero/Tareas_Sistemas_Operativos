@@ -6,18 +6,20 @@
 
 using namespace std;
 // La programacion sin std es horrible, me canse con la tarea 2 ;/
+// THAT'S WHAT I'M SAYING
 
 // Es el estandar de 4 Bytes (32 bits) para direcciones de bloques 
 constexpr int TAM_PUNTERO_BYTES = 4;
 
-// Clase que indica que mecanismo utilizaremos en que simulacion, 
+// Clase que indica que mecanismo utilizaremos en que simulacion 
 enum class Mecanismo {
     CONTIGUA,
     ENLAZADA,
     INDEXADA
 };
 
-// Indica Estructura de las variables de configuracion iniciales
+// estos comentarios son inutiles pq la estructura literalmente dice pa que es pero bueno tu sabi po
+// Indica la estructura de las variables de configuracion iniciales
 struct Configuracion {
     int tam_disco_mb;
     int tam_bloque_kb;
@@ -26,27 +28,27 @@ struct Configuracion {
     int max_archivo_kb;
 };
 
-// Indica Estructura de un bloque del disco
+// Indica la estructura de un bloque del disco
 struct Bloque {
     bool ocupado = false;
     int id_archivo = -1;         // su predeterminado es que no existe el archivo
-    int siguiente = -1;          // Asignacion enlazada (-1 = fin)
-    bool es_indice = false;      // Asignacion indexada
-    vector<int> punteros;   // Tabla de punteros si es bloque indice
+    int siguiente = -1;          // asignacion enlazada (-1 = fin)
+    bool es_indice = false;      // asignacion indexada
+    vector<int> punteros;   // tabla de punteros si es bloque indice
 };
 
-// Indica Estructura de un Archivo
+// Indica la estructura de un archivo
 struct Archivo {
     int id;
     string nombre;
     int tam_kb;
-    int bloque_inicio = -1;         // Contigua y enlazada
-    int bloque_indice = -1;         // Indexada (primer bloque indice)
-    int cantidad_bloques_datos = 0; // Bloques reales de datos
-    vector<int> bloques;       // Seguimiento de bloques asignados
+    int bloque_inicio = -1;         // contigua y enlazada
+    int bloque_indice = -1;         // indexada (primer bloque indice)
+    int cantidad_bloques_datos = 0; // bloques reales de datos
+    vector<int> bloques;       // seguimiento de bloques asignados
 };
 
-// Indica Estructura del Disco
+// Indica la estructura del disco
 struct Disco {
     int total_bloques;
     int tam_bloque_kb;
@@ -62,5 +64,4 @@ struct Estadisticas {
     long long total_accesos = 0;
     int cantidad_consultas = 0;
 };
-
-#endif
+#endif // 67

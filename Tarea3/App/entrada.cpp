@@ -4,7 +4,8 @@
 #include <iostream>
 #include <string>
 
-// Namespace para utilizar libreria estandar
+// namespace para utilizar libreria estandar
+// menos mal pq odio tener que poner std::
 using namespace std;
 
 namespace {
@@ -68,7 +69,9 @@ bool validar_configuracion(const Configuracion& cfg) {
 
 } /* namespace anonimo (es como el normal de std, pero esta vez no se le coloca un nombre, se utilza para que estas 
 funciones que son auxiliares no choquen con otras que se creen en el futuro en otros modulos, es algo parecido a
-hacer una variable de clase privada)*/
+hacer una variable de clase privada)
+
+gracias ya lo sabia si yo lo explique wejejeje */
 
 // Leemos la configuracion, detectamos mecanismos y parametros
 bool leer_configuracion(int argc, char* argv[], Configuracion& cfg) {

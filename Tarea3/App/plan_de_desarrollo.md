@@ -22,54 +22,54 @@
 ---
 
 ### Fase 2: Asignación Contigua y Fragmentación Externa
-- [ ] **Oscar Rodriguez:** Implementar algoritmo de búsqueda y asignación contigua (ejemplo: First-Fit y función de liberación de bloques al eliminar un archivo).
+- [x] **Oscar Rodriguez:** Implementar algoritmo de búsqueda y asignación contigua (ejemplo: First-Fit y función de liberación de bloques al eliminar un archivo).
 
-- [ ] **Eduardo Alarcón:** Implementar cálculo de fragmentación externa y traducción de dirección lógica a física (costo fijo = 1 acceso).
+- [x] **Eduardo Alarcón:** Implementar cálculo de fragmentación externa y traducción de dirección lógica a física (costo fijo = 1 acceso).
 
 - [ ] **Verificación Fase 2:** Probar creación/eliminación manual verificando detección de fragmentación externa cuando hay bloques libres totales pero no contiguos.
 
 ---
 
 ### Fase 3: Asignación Enlazada e Indexada
-- [ ] **Oscar Rodriguez (Asignación Enlazada):**
-  - [ ] Calcular cantidad de bloques requeridos descontando el tamaño del puntero por bloque.
-  - [ ] Implementar asignación de bloques dispersos, encadenamiento y liberación.
-  - [ ] Implementar recorrido lógico a físico registrando la cantidad de accesos realizados.
+- [x] **Oscar Rodriguez (Asignación Enlazada):**
+  - [x] Calcular cantidad de bloques requeridos descontando el tamaño del puntero por bloque.
+  - [x] Implementar asignación de bloques dispersos, encadenamiento y liberación.
+  - [x] Implementar recorrido lógico a físico registrando la cantidad de accesos realizados.
 
-- [ ] **Eduardo Alarcón (Asignación Indexada):**
-  - [ ] Reservar bloque(s) índice por archivo según cantidad de punteros que caben por bloque.
-  - [ ] Implementar asignación de bloques de datos, registro en tabla índice y liberación completa.
-  - [ ] Implementar traducción lógica a físico registrando los accesos a bloque índice + bloque de datos.
+- [x] **Eduardo Alarcón (Asignación Indexada):**
+  - [x] Reservar bloque(s) índice por archivo según cantidad de punteros que caben por bloque.
+  - [x] Implementar asignación de bloques de datos, registro en tabla índice y liberación completa.
+  - [x] Implementar traducción lógica a físico registrando los accesos a bloque índice + bloque de datos.
         
 - [ ] **Verificación Fase 3:** Validar conteo exacto de bloques ocupados (datos + overhead de punteros/índices) y costo de acceso en ambos modos.
 
 ---
 
 ### Fase 4: Motor de Simulación Temporal y Estadísticas
-- [ ] **Oscar Rodriguez:** Implementar temporización / hilos de eventos periódicos:
-  - [ ] Creación de archivo aleatorio dentro del rango cada 2 segundos.
-  - [ ] A partir de los 30 segundos, eliminación de un archivo activo aleatorio cada 5 segundos.
-  - [ ] A partir de los 30 segundos, acceso a posición lógica aleatoria de un archivo activo cada 5 segundos (imprimiendo posición lógica, bloque físico y cantidad de accesos).
+- [x] **Oscar Rodriguez:** Implementar temporización / hilos de eventos periódicos:
+  - [x] Creación de archivo aleatorio dentro del rango cada 2 segundos.
+  - [x] A partir de los 30 segundos, eliminación de un archivo activo aleatorio cada 5 segundos.
+  - [x] A partir de los 30 segundos, acceso a posición lógica aleatoria de un archivo activo cada 5 segundos (imprimiendo posición lógica, bloque físico y cantidad de accesos).
 
-- [ ] **Eduardo Alarcón:** Implementar condición de término y resumen final:
-  - [ ] Detener simulación cuando no haya espacio suficiente o la fragmentación externa impida asignar en modo contiguo.
-  - [ ] Calcular e imprimir estadísticas finales: utilización del disco, archivos creados, archivos eliminados, fragmentación externa final y promedio de accesos a bloques.
+- [x] **Eduardo Alarcón:** Implementar condición de término y resumen final:
+  - [x] Detener simulación cuando no haya espacio suficiente o la fragmentación externa impida asignar en modo contiguo.
+  - [x] Calcular e imprimir estadísticas finales: utilización del disco, archivos creados, archivos eliminados, fragmentación externa final y promedio de accesos a bloques.
 
 - [ ] **Verificación Fase 4:** Ejecutar simulaciones completas hasta el llenado/fragmentación del disco en los 3 modos.
 
 ---
 
 ### Fase 5: Pruebas Finales, Documentación y Video
-- [ ] **Oscar Rodriguez:**
-  - [ ] Realizar pruebas de borde en entorno UNIX (discos pequeños, bloques grandes, archivos mínimos/máximos) y revisar fugas de memoria (`valgrind`).
-  - [ ] Redactar el `README.md` definitivo con instrucciones de compilación, ejecución, parámetros y decisiones de diseño.
+- [x] **Oscar Rodriguez:**
+  - [x] Realizar pruebas de borde en entorno UNIX (discos pequeños, bloques grandes, archivos mínimos/máximos) y revisar fugas de memoria (`valgrind`).
+  - [x] Redactar el `README.md` definitivo con instrucciones de compilación, ejecución, parámetros y decisiones de diseño.
         
-- [ ] **Eduardo Alarcón:**
-  - [ ] Preparar casos de demostración para asignación contigua, enlazada e indexada.
-  - [ ] Grabar y revisar el video explicativo y demostrativo (duración máxima 12 minutos, audio y texto legibles).
+- [x] **Eduardo Alarcón:**
+  - [x] Preparar casos de demostración para asignación contigua, enlazada e indexada.
+  - [x] Grabar y revisar el video explicativo y demostrativo (duración máxima 12 minutos, audio y texto legibles).
         
 - [ ] **Revisión Pre-Entrega:** Verificar que todos los commits de ambos integrantes estén en GitHub y subir enlaces de repositorio y video a Canvas.
-  - [ ] Nota / Idea adicional: 
+  - [x] Nota / Idea adicional: 
 
 ---
 ### Planificacion de Directorio
