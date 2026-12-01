@@ -26,7 +26,7 @@ Tareas_Sistemas_Operativos/
 
 ## 2. Resumen de Cada Tarea
 
-### [Tarea 1: Planificador Dieciochero](./Tarea1/readme.md)
+### [Tarea 1: Planificador Dieciochero](./Tarea1/App/readme.md)
 Consistió en construir un orquestador de actividades con dependencias (modeladas como un Grafo Acíclico Dirigido) ejecutadas como procesos independientes, respetando un límite máximo de concurrencia $K$ y sin utilizar hilos.
 
 - **Decisiones clave:** Se optó por un proceso coordinador único que gestiona el ciclo de vida de los hijos (`fork` y `waitpid` bloqueante para evitar espera activa) y utiliza pares de tuberías (`pipe`) para pasar insumos y recoger resultados. También se implementó propagación de fallos en cascada para no detener ramas independientes ante un error.
