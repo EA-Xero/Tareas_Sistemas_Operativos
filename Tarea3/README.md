@@ -100,17 +100,17 @@ El programa solicitará cada uno de los cinco parámetros paso a paso a través 
 
 ## 5. Decisiones de Diseño e Implementación
 
-- **Representación lógica del disco:** El disco se modela mediante un arreglo de estructuras `Bloque` de tamaño $N = \lfloor \frac{\text{Disco (MB)} \times 1024}{\text{Bloque (KB)}} \rfloor$, manteniendo contadores directos de bloques libres y ocupados, además de un registro de archivos activos (`std::vector<Archivo>`).
+- **Representación lógica del disco:** El disco se modela mediante un arreglo de estructuras `Bloque` de tamaño `N = (Disco_MB * 1024) / Bloque_KB`, manteniendo contadores directos de bloques libres y ocupados, además de un registro de archivos activos (`std::vector<Archivo>`).
 - **Asignación Contigua (`contigua.cpp`):**
   - Se emplea la estrategia **First-Fit** (primer ajuste), asignando el primer segmento de bloques adyacentes libres que satisfaga el tamaño requerido.
-  - **Costo de acceso:** Constante ($1$ acceso a disco), calculado directamente como $\text{bloque\_inicio} + \text{desplazamiento\_logico}$.
-  - **Fragmentación externa:** Se calcula como $1 - \frac{\text{mayor hueco contiguo libre}}{\text{total de bloques libres}}$ cuando existen bloques libres en el disco.
+  - **Costo de acceso:** Constante (`1` acceso a disco), calculado directamente como `bloque_inicio + desplazamiento_logico`.
+  - **Fragmentación externa:** Se calcula como `1 - (mayor_hueco_contiguo / total_bloques_libres)` cuando existen bloques libres en el disco.
 - **Asignación Enlazada (`enlazada.cpp`):**
-  - Se descuenta un overhead de **4 bytes** por bloque (`TAM_PUNTERO_BYTES = 4`) para almacenar la referencia al siguiente bloque de la cadena, reduciendo la capacidad útil de datos de cada bloque a $(\text{tam\_bloque\_kb} \times 1024) - 4$ bytes.
-  - **Costo de acceso:** Lineal ($k + 1$ accesos para alcanzar el $k$-ésimo bloque lógico, recorriendo los punteros desde `bloque_inicio`).
+  - Se descuenta un overhead de **4 bytes** por bloque (`TAM_PUNTERO_BYTES = 4`) para almacenar la referencia al siguiente bloque de la cadena, reduciendo la capacidad útil de datos de cada bloque a `(tam_bloque_kb * 1024) - 4` bytes.
+  - **Costo de acceso:** Lineal (`k + 1` accesos para alcanzar el bloque lógico `k`, recorriendo los punteros desde `bloque_inicio`).
 - **Asignación Indexada (`indexada.cpp`):**
-  - Cada archivo reserva bloques índice dedicados (marcados con `I` en el mapa final) capaces de almacenar hasta $\lfloor \frac{\text{tam\_bloque\_kb} \times 1024}{4} \rfloor$ punteros a bloques de datos. Si un archivo excede la capacidad de un único bloque índice, se encadenan bloques índice adicionales.
-  - **Costo de acceso:** $2$ accesos en indexación simple ($1$ lectura al bloque índice + $1$ lectura al bloque de datos), incrementándose en $+1$ por cada salto de bloque índice encadenado.
+  - Cada archivo reserva bloques índice dedicados (marcados con `I` en el mapa final) capaces de almacenar hasta `(tam_bloque_kb * 1024) / 4` punteros a bloques de datos. Si un archivo excede la capacidad de un único bloque índice, se encadenan bloques índice adicionales.
+  - **Costo de acceso:** `2` accesos en indexación simple (`1` lectura al bloque índice + `1` lectura al bloque de datos), incrementándose en `+1` por cada salto de bloque índice encadenado.
 
 ---
 
